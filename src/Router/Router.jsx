@@ -1,5 +1,6 @@
 import { createBrowserRouter } from "react-router";
 import MainLayOut from "../Layout/MainLayOut";
+import Home from "../Pages/Home/Home";
 
 const router = createBrowserRouter([
     {
@@ -8,10 +9,10 @@ const router = createBrowserRouter([
         children: [
             {
                 index: true,
-                element: <MainLayOut />
+                element:<Home></Home>
             },
-            {path:'/mybill',element:<MainLayOut></MainLayOut>},
-            {path:'/about',element:<MainLayOut></MainLayOut>}
+            {path:'/mybill',element:<h1>this is my bill</h1>},
+            {path:'/about',element:<h1>This is about</h1>}
         ]
     }
 ]);

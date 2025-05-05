@@ -1,14 +1,13 @@
 import React from "react";
-import { NavLink } from "react-router";
+import { Link, NavLink } from "react-router";
+import Logo from '../../assets/logo.png'
 
 const Navbar = () => {
   const link = (
     <>
       <NavLink
         className={({ isActive }) =>
-          isActive
-            ? "font-bold text-primary underline"
-            : "text-gray-600"
+          isActive ? "font-bold text-primary underline" : "text-gray-600"
         }
         to={"/"}
       >
@@ -16,9 +15,7 @@ const Navbar = () => {
       </NavLink>
       <NavLink
         className={({ isActive }) =>
-          isActive
-            ? "font-bold text-primary underline"
-            : "text-gray-600"
+          isActive ? "font-bold text-primary underline" : "text-gray-600"
         }
         to={"/mybill"}
       >
@@ -26,9 +23,7 @@ const Navbar = () => {
       </NavLink>
       <NavLink
         className={({ isActive }) =>
-          isActive
-            ? "font-bold text-primary underline"
-            : "text-gray-600"
+          isActive ? "font-bold text-primary underline" : "text-gray-600"
         }
         to={"/about"}
       >
@@ -36,11 +31,26 @@ const Navbar = () => {
       </NavLink>
     </>
   );
+  const linkForPopUp = (
+    <>
+      <Link to={"/"}>Home</Link>
+      <Link to={"/"}>Home</Link>
+      <Link to={"/"}>Home</Link>
+      <Link to={"/"}>Home</Link>
+    </>
+  );
   return (
-    <div className="navbar justify-between  bg-base-100 max-w-7xl mx-auto sticky top-0 z-10 shadow-sm">
-      <div className="">
-        <a className="btn btn-ghost text-xl">daisyUI</a>
-      </div>
+    <nav className="navbar justify-between  bg-base-100 max-w-7xl mx-auto sticky top-0 z-10 shadow-sm">
+            <Link to='/' className="flex items-center">
+            <div className="w-16 rounded-full">
+                  <img
+                    alt="payPoint"
+                    src={Logo}
+                    className=""
+                  />
+                </div>
+              <p  className="font-bold text-xl">Pay Point</p>
+            </Link>
       <div className="">
         <ul className="hidden md:flex gap-6">{link}</ul>
       </div>
@@ -59,12 +69,12 @@ const Navbar = () => {
         </div>
         <ul
           tabIndex={0}
-          className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
+          className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3  *:px-5 *:my-3 w-64 *:hover:underline *:hover:font-bold  p-2 shadow"
         >
-{link}
+          {linkForPopUp}
         </ul>
       </div>
-    </div>
+    </nav>
   );
 };
 
