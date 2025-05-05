@@ -43,10 +43,11 @@ const Home = () => {
   );
   return (
     <div>
-      <header className="">
+      <header className="
+">
         <section>
           {/* navbar  */}
-          <nav className="navbar justify-between items-center bg-base-100 max-w-7xl mx-auto">
+          <nav className="navbar justify-between items-center bg-[#DCD7C9]  max-w-7xl mx-auto">
             <Link to='/' className="flex items-center">
             <div className="w-16 rounded-full">
                   <img
