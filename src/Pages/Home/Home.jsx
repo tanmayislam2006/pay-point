@@ -2,10 +2,11 @@ import React from "react";
 import Navbar from "../../Components/NavBar/Navbar";
 import Hero from "../../Components/Hero/Hero";
 import { Link, NavLink } from "react-router";
-import Logo from '../../assets/logo.png'
+import Logo from "../../assets/logo.png";
 import Sologan from "../../Components/Sologan/Sologan";
 import PaymentGateWay from "../../Components/PaymentGateWay/PaymentGateWay";
-
+import StayConnect from "../../Components/StayConnect/StayConnect";
+import MarchentBanner from "../../assets/marchent.png";
 const Home = () => {
   const link = (
     <>
@@ -45,22 +46,17 @@ const Home = () => {
   );
   return (
     <div>
-      <header className="
-">
+      <header>
         <section>
-          {/* navbar  */}
-          <nav className="navbar justify-between items-center bg-[#DCD7C9]  max-w-7xl mx-auto">
-            <Link to='/' className="flex items-center">
-            <div className="w-16 rounded-full">
-                  <img
-                    alt="payPoint"
-                    src={Logo}
-                    className=""
-                  />
-                </div>
-              <p  className="font-bold text-xl">Pay Point</p>
+          {/* Navbar */}
+          <nav className="navbar justify-between items-center bg-[#DCD7C9] max-w-7xl mx-auto">
+            <Link to="/" className="flex items-center">
+              <div className="w-16 rounded-full">
+                <img alt="payPoint" src={Logo} className="" />
+              </div>
+              <p className="font-bold text-xl">Pay Point</p>
             </Link>
-            <div className="">
+            <div>
               <ul className="hidden md:flex gap-6">{link}</ul>
             </div>
             <div className="dropdown dropdown-end">
@@ -78,7 +74,7 @@ const Home = () => {
               </div>
               <ul
                 tabIndex={0}
-                className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3  *:px-5 *:my-3 w-64 *:hover:underline *:hover:font-bold  p-2 shadow"
+                className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-64 p-2 shadow"
               >
                 {linkForPopUp}
               </ul>
@@ -88,11 +84,35 @@ const Home = () => {
         </section>
       </header>
       <main>
-        <section className="my-10">
+        <section className="my-20">
           <Sologan></Sologan>
         </section>
-        <section className="my-10">
-         <PaymentGateWay></PaymentGateWay>
+        <section className="my-20">
+          <PaymentGateWay></PaymentGateWay>
+        </section>
+        <section className="my-20">
+          <StayConnect></StayConnect>
+        </section>
+        {/* Join as a Merchant Section */}
+        <section
+          className="my-20 rounded-lg bg-gray-100 py-32 bg-cover bg-center"
+          style={{
+            backgroundImage: `url(${MarchentBanner})`,
+          }}
+        >
+          <div className="max-w-6xl mx-auto text-center">
+            <h2 className="text-3xl font-bold text-white mb-6">
+              Join as a Merchant
+            </h2>
+            <p className="text-white max-w-sm md:max-w-xl mx-auto mb-8">
+              Become a part of our platform and start collecting payments from
+              your customers seamlessly. Sign up today and enjoy the benefits of
+              secure and fast transactions.
+            </p>
+            <button className="bg-primary text-white px-4 py-2 rounded-lg cursor-pointer">
+              Join Now
+            </button>
+          </div>
         </section>
       </main>
     </div>
