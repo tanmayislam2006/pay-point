@@ -3,7 +3,7 @@ import React from 'react';
 const StayConnect = () => {
     return (
         <section className="bg-pink-100 rounded-3xl my-16 mx-4 ">
-            <div className="py-20">
+            <div className="py-32">
                 <h1 className="text-2xl font-bold text-center mb-4">Subscribe to Our Newsletter</h1>
                 <p className="text-center text-gray-700 text-sm mb-8">
                     Stay updated with the latest payment solutions and offers. Join our community today!

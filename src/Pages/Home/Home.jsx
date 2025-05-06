@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import Navbar from "../../Components/NavBar/Navbar";
 import Hero from "../../Components/Hero/Hero";
 import { Link, NavLink } from "react-router";
@@ -7,7 +7,15 @@ import Sologan from "../../Components/Sologan/Sologan";
 import PaymentGateWay from "../../Components/PaymentGateWay/PaymentGateWay";
 import StayConnect from "../../Components/StayConnect/StayConnect";
 import MarchentBanner from "../../assets/marchent.png";
+import "aos/dist/aos.css";
+import Aos from "aos";
 const Home = () => {
+  useEffect(() => {
+    Aos.init({
+      duration: 1000,
+      once:false
+    });
+  }, []);
   const link = (
     <>
       <NavLink
@@ -83,18 +91,18 @@ const Home = () => {
           <Hero></Hero>
         </section>
       </header>
-      <main>
-        <section className="my-20">
+      <main className="">
+        <section data-aos="fade-up" className="my-20">
           <Sologan></Sologan>
         </section>
-        <section className="my-20">
+        <section data-aos="fade-up" className="my-20">
           <PaymentGateWay></PaymentGateWay>
         </section>
-        <section className="my-20">
+        <section data-aos="fade-up" className="my-20">
           <StayConnect></StayConnect>
         </section>
         {/* Join as a Merchant Section */}
-        <section
+        <section data-aos="fade-up"
           className="my-20 rounded-lg bg-gray-100 py-32 bg-cover bg-center"
           style={{
             backgroundImage: `url(${MarchentBanner})`,
