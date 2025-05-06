@@ -3,6 +3,8 @@ import Navbar from "../../Components/NavBar/Navbar";
 import Hero from "../../Components/Hero/Hero";
 import { Link, NavLink } from "react-router";
 import Logo from '../../assets/logo.png'
+import Sologan from "../../Components/Sologan/Sologan";
+import PaymentGateWay from "../../Components/PaymentGateWay/PaymentGateWay";
 
 const Home = () => {
   const link = (
@@ -85,6 +87,14 @@ const Home = () => {
           <Hero></Hero>
         </section>
       </header>
+      <main>
+        <section className="my-10">
+          <Sologan></Sologan>
+        </section>
+        <section className="my-10">
+         <PaymentGateWay></PaymentGateWay>
+        </section>
+      </main>
     </div>
   );
 };

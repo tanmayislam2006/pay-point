@@ -1,6 +1,7 @@
 import { Outlet, useLocation } from "react-router";
 import Hero from "../Components/Hero/Hero";
 import Navbar from "../Components/NavBar/Navbar";
+import Footer from "../Components/Footer/Footer";
 
 const MainLayOut = () => {
 const location =useLocation()
@@ -13,6 +14,7 @@ const isHomePage=location.pathname === '/'
 
         </Outlet>
       </div>
+      <Footer></Footer>
     </div>
   );
 };
