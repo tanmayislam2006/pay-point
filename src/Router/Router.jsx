@@ -4,6 +4,8 @@ import Home from "../Pages/Home/Home";
 import BillPage from "../Pages/BillPage/BillPage";
 import Loader from "../Components/Loader/Loader";
 import BillDetailsPage from "../Components/BillDetailsPage/BillDetailsPage";
+import PrivateRouter from "./PrivateRouter";
+import Login from "../Layout/Login";
 
 const router = createBrowserRouter([
   {
@@ -31,7 +33,11 @@ const router = createBrowserRouter([
       { path: "/about", element: <h1>This is about</h1> },
       {
         path: "/billpage/:id",
-        element: <BillDetailsPage></BillDetailsPage>,
+        element: (
+          <PrivateRouter>
+            <BillDetailsPage></BillDetailsPage>
+          </PrivateRouter>
+        ),
         loader: () =>
           new Promise((resolve) => {
             setTimeout(() => {
@@ -44,6 +50,14 @@ const router = createBrowserRouter([
         hydrateFallbackElement: <Loader></Loader>,
       },
     ],
+  },
+  {
+    path: "/login",
+    element: <Login></Login>,
+  },
+  {
+    path: "/register",
+    element: <h1>This is registar</h1>,
   },
 ]);
 

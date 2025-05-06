@@ -1,12 +1,58 @@
-import React from 'react';
+import React, { useEffect, useState } from "react";
 import { PayContext } from './PayContext';
 
-const PayContextProvider = ({children}) => {
-    const myName="Tanmay"
- const information ={
-    myName
- }
-    return <PayContext value={information}>{children}</PayContext>
+import {
+   GoogleAuthProvider,
+   createUserWithEmailAndPassword,
+   onAuthStateChanged,
+   signInWithEmailAndPassword,
+   signInWithPopup,
+   signOut,
+} from "firebase/auth";
+import auth from "../Firebase/firebase.init";
+const googleProvider = new GoogleAuthProvider();
+const PayContextProvider = ({ children }) => {
+   const [user,setUser]=useState(null)
+   const [loading,setLoading]=useState(true)
+   const [error ,setError]=useState('')
+  const googleLogin = () => {
+    setLoading(true)
+    return signInWithPopup(auth, googleProvider);
+  };
+  const createUser = (email, password) => {
+    setLoading(true)
+    return createUserWithEmailAndPassword(auth, email, password);
+  };
+  const loginUser = (email, password) => {
+    setLoading(true)
+    return signInWithEmailAndPassword(auth, email, password);
+  };
+  const logoutUser=()=>{
+    setLoading(true)
+    signOut(auth)
+  }
+  useEffect(() => {
+    const userDetails = onAuthStateChanged(auth, (currentUser) => {
+      setUser(currentUser);
+      setLoading(false)
+    });
+    return () => {
+      userDetails;
+    };
+  }, []);
+  const information = {
+    googleLogin,
+    createUser,
+    loginUser,
+    user,
+    setUser,
+    logoutUser,
+    loading,
+    error,
+    setError
+   };
+  return <PayContext value={information}>{children}</PayContext>;
 };
+
 
 export default PayContextProvider;
