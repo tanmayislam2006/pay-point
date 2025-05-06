@@ -51,7 +51,7 @@ const BillDetailsPage = () => {
               })}
             </span>
           </p>
-          <button className="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-500">
+          <button className="bg-primary cursor-pointer text-white px-6 py-2 rounded-lg ">
             Pay Bill
           </button>
         </div>

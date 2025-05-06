@@ -1,20 +1,26 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { Link, useLoaderData } from "react-router";
-import { motion } from "framer-motion";
+import "aos/dist/aos.css";
+import AOS from "aos";
 
 const BillPage = () => {
   const allBill = useLoaderData();
+
+  useEffect(() => {
+    AOS.init({
+      duration: 1000, 
+      once: false,
+    });
+  }, []);
 
   return (
     <div className="p-6">
       <h3 className="text-3xl font-bold text-center mb-6">Upcoming Bills</h3>
       <div className="max-w-5xl mx-auto">
-        {allBill.map((bill, index) => (
-          <motion.div
+        {allBill.map((bill) => (
+          <div
             key={bill.id}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: index * 0.3 }}
+            data-aos="fade-left" 
             className="rounded-lg shadow p-4 bg-pink-100 my-4 flex justify-between"
           >
             <div>
@@ -44,7 +50,7 @@ const BillPage = () => {
                 Pay
               </Link>
             </div>
-          </motion.div>
+          </div>
         ))}
       </div>
     </div>
