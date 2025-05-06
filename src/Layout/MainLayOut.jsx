@@ -12,7 +12,7 @@ const MainLayOut = () => {
     <div className="max-w-7xl mx-auto">
       {!isHomePage && <Navbar />}
       {navigation.state === "loading" && <Loader />}
-      <div className="min-h-[calc(100vh-200px)]">
+      <div className="min-h-[calc(100vh-100px)]">
         <Outlet />
       </div>
       <Footer />
