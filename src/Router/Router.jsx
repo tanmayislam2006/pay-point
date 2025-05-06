@@ -6,6 +6,7 @@ import Loader from "../Components/Loader/Loader";
 import BillDetailsPage from "../Components/BillDetailsPage/BillDetailsPage";
 import PrivateRouter from "./PrivateRouter";
 import Login from "../Layout/Login";
+import Register from "../Layout/Register";
 
 const router = createBrowserRouter([
   {
@@ -30,7 +31,23 @@ const router = createBrowserRouter([
           }),
         hydrateFallbackElement: <Loader></Loader>,
       },
-      { path: "/about", element: <h1>This is about</h1> },
+      { path: "/myprofile", element: <h1>This is myprofile</h1> },
+      {
+        path: "/transiction",
+        element: (
+          <PrivateRouter>
+            <h1>Transiction is available</h1>
+          </PrivateRouter>
+        ),
+      },
+      {
+        path: "/dashboard",
+        element: (
+          <PrivateRouter>
+            <h1>Dashboard is available</h1>
+          </PrivateRouter>
+        ),
+      },
       {
         path: "/billpage/:id",
         element: (
@@ -57,7 +74,7 @@ const router = createBrowserRouter([
   },
   {
     path: "/register",
-    element: <h1>This is registar</h1>,
+    element: <Register />,
   },
 ]);
 

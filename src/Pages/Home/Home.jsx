@@ -1,7 +1,7 @@
-import React, { useEffect } from "react";
+import React, { use, useEffect } from "react";
 import Navbar from "../../Components/NavBar/Navbar";
 import Hero from "../../Components/Hero/Hero";
-import { Link, NavLink } from "react-router";
+import { Link, Links, NavLink } from "react-router";
 import Logo from "../../assets/logo.png";
 import Sologan from "../../Components/Sologan/Sologan";
 import PaymentGateWay from "../../Components/PaymentGateWay/PaymentGateWay";
@@ -9,47 +9,93 @@ import StayConnect from "../../Components/StayConnect/StayConnect";
 import MarchentBanner from "../../assets/marchent.png";
 import "aos/dist/aos.css";
 import Aos from "aos";
+import { PayContext } from "../../Context/PayContext";
 const Home = () => {
+  const { user,logoutUser } = use(PayContext);
   useEffect(() => {
     Aos.init({
       duration: 1000,
-      once:false
+      once: false,
     });
   }, []);
   const link = (
     <>
-      <NavLink
-        className={({ isActive }) =>
-          isActive ? "font-bold text-primary underline" : "text-gray-600"
-        }
-        to={"/"}
-      >
-        Home
-      </NavLink>
-      <NavLink
-        className={({ isActive }) =>
-          isActive ? "font-bold text-primary underline" : "text-gray-600"
-        }
-        to={"/mybill"}
-      >
-        My Bill
-      </NavLink>
-      <NavLink
-        className={({ isActive }) =>
-          isActive ? "font-bold text-primary underline" : "text-gray-600"
-        }
-        to={"/about"}
-      >
-        About
-      </NavLink>
+      <li>
+        <NavLink
+          className={({ isActive }) =>
+            isActive ? "font-bold text-primary underline" : "text-gray-600"
+          }
+          to={"/"}
+        >
+          Home
+        </NavLink>
+      </li>
+      <li>
+        <NavLink
+          className={({ isActive }) =>
+            isActive ? "font-bold text-primary underline" : "text-gray-600"
+          }
+          to={"/mybill"}
+        >
+          My Bill
+        </NavLink>
+      </li>
+      <li>
+        <NavLink
+          className={({ isActive }) =>
+            isActive ? "font-bold text-primary underline" : "text-gray-600"
+          }
+          to={"/myprofile"}
+        >
+          My Profile
+        </NavLink>
+      </li>
+      {user && (
+        <>
+          <li>
+            <NavLink
+              className={({ isActive }) =>
+                isActive ? "font-bold text-primary underline" : "text-gray-600"
+              }
+              to={"/transiction"}
+            >
+              Transiction
+            </NavLink>
+          </li>
+          <li>
+            <NavLink
+              className={({ isActive }) =>
+                isActive ? "font-bold text-primary underline" : "text-gray-600"
+              }
+              to={"/dashboard"}
+            >
+              Dashboard
+            </NavLink>
+          </li>
+        </>
+      )}
     </>
   );
   const linkForPopUp = (
     <>
-      <Link to={"/"}>Home</Link>
-      <Link to={"/"}>Home</Link>
-      <Link to={"/"}>Home</Link>
-      <Link to={"/"}>Home</Link>
+      <li>
+        <Link to="/"></Link>
+      </li>
+      <li>
+        <Link to="/"></Link>
+      </li>
+      <li>
+        <Link to="/"></Link>
+      </li>
+      <li>
+        <Link to="/"></Link>
+      </li>
+      <li>
+        <Link to="/"></Link>
+      </li>
+{user && <li>
+  <button onClick={logoutUser}>Log out</button>
+  </li>}
     </>
   );
   return (
@@ -67,26 +113,33 @@ const Home = () => {
             <div>
               <ul className="hidden md:flex gap-6">{link}</ul>
             </div>
+{user?
             <div className="dropdown dropdown-end">
-              <div
-                tabIndex={0}
-                role="button"
-                className="btn btn-ghost btn-circle avatar"
-              >
-                <div className="w-10 rounded-full">
-                  <img
-                    alt="Tailwind CSS Navbar component"
-                    src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp"
-                  />
-                </div>
+            <div
+              tabIndex={0}
+              role="button"
+              className="btn btn-ghost btn-circle avatar"
+            >
+              <div className="w-10 rounded-full">
+                <img
+                  alt="Tailwind CSS Navbar component"
+                  src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp"
+                />
               </div>
-              <ul
-                tabIndex={0}
-                className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-64 p-2 shadow"
-              >
-                {linkForPopUp}
-              </ul>
             </div>
+            <ul
+              tabIndex={0}
+              className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-64 p-2 shadow"
+            >
+              {linkForPopUp}
+            </ul>
+          </div>
+          :
+          <div className="">
+            <Link className="bg-primary px-4 py-2 rounded-xl text-white font-bold" to='/login'>Log In</Link>
+          </div>
+
+}
           </nav>
           <Hero></Hero>
         </section>
@@ -102,7 +155,8 @@ const Home = () => {
           <StayConnect></StayConnect>
         </section>
         {/* Join as a Merchant Section */}
-        <section data-aos="fade-up"
+        <section
+          data-aos="fade-up"
           className="my-20 rounded-lg bg-gray-100 py-32 bg-cover bg-center"
           style={{
             backgroundImage: `url(${MarchentBanner})`,

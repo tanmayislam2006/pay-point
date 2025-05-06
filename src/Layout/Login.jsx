@@ -1,5 +1,5 @@
 import React, { use } from "react";
-import LogInBg from "../assets/login-bg.jpeg";
+import CoolBg from "../assets/cool-bg.png"
 import { Link, useLocation, useNavigate } from "react-router";
 import { PayContext } from "../Context/PayContext";
 import swal from "sweetalert";
@@ -19,13 +19,13 @@ const Login = () => {
             setUser(result)
       })
       .catch((error) => {
-        console.log(error.message);
+        swal("Log in Failed", error.message, "error");
       });
   };
   return (
     <div
       className="flex items-center justify-center min-h-screen bg-no-repeat bg-cover bg-center "
-      style={{ backgroundImage: `url(${LogInBg})` }}
+      style={{ backgroundImage: `url(${CoolBg})` }}
     >
       <div className="bg-white shadow-lg rounded-lg p-8 max-w-md w-full">
         <h2 className="text-2xl font-bold text-center text-gray-800 mb-6">

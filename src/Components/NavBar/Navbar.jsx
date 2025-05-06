@@ -1,42 +1,76 @@
-import React from "react";
+import React, { use } from "react";
 import { Link, NavLink } from "react-router";
 import Logo from '../../assets/logo.png'
+import { PayContext } from "../../Context/PayContext";
 
 const Navbar = () => {
+  const {user,logoutUser}=use(PayContext)
   const link = (
     <>
-      <NavLink
-        className={({ isActive }) =>
-          isActive ? "font-bold text-primary underline" : "text-gray-600"
-        }
-        to={"/"}
-      >
-        Home
-      </NavLink>
-      <NavLink
-        className={({ isActive }) =>
-          isActive ? "font-bold text-primary underline" : "text-gray-600"
-        }
-        to={"/mybill"}
-      >
-        My Bill
-      </NavLink>
-      <NavLink
-        className={({ isActive }) =>
-          isActive ? "font-bold text-primary underline" : "text-gray-600"
-        }
-        to={"/about"}
-      >
-        About
-      </NavLink>
+      <li>
+        <NavLink
+          className={({ isActive }) =>
+            isActive ? "font-bold text-primary underline" : "text-gray-600"
+          }
+          to={"/"}
+        >
+          Home
+        </NavLink>
+      </li>
+      <li>
+        <NavLink
+          className={({ isActive }) =>
+            isActive ? "font-bold text-primary underline" : "text-gray-600"
+          }
+          to={"/mybill"}
+        >
+          My Bill
+        </NavLink>
+      </li>
+      <li>
+        <NavLink
+          className={({ isActive }) =>
+            isActive ? "font-bold text-primary underline" : "text-gray-600"
+          }
+          to={"/myprofile"}
+        >
+          My Profile
+        </NavLink>
+      </li>
+      {user && <>
+        <li>
+        <NavLink
+          className={({ isActive }) =>
+            isActive ? "font-bold text-primary underline" : "text-gray-600"
+          }
+          to={"/transiction"}
+        >
+         Transiction
+        </NavLink>
+      </li>
+        <li>
+        <NavLink
+          className={({ isActive }) =>
+            isActive ? "font-bold text-primary underline" : "text-gray-600"
+          }
+          to={"/dashboard"}
+        >
+         Dashboard
+        </NavLink>
+      </li>
+      </>}
     </>
   );
-  const linkForPopUp = (
+ const linkForPopUp = (
     <>
-      <Link to={"/"}>Home</Link>
-      <Link to={"/"}>Home</Link>
-      <Link to={"/"}>Home</Link>
-      <Link to={"/"}>Home</Link>
+      <li><Link to='/' >Home</Link></li>
+      <li><Link to='/' >Home</Link></li>
+      <li><Link to='/' >Home</Link></li>
+      <li><Link to='/' >Home</Link></li>
+      <li><Link to='/' >Home</Link></li>
+      {user && <li>
+  <button className="px-4 py-2 rounded-lg font-bold text-white" onClick={logoutUser}>Log out</button>
+  </li>}
     </>
   );
   return (
