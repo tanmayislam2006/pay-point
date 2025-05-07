@@ -7,7 +7,8 @@ import { toast } from "react-toastify";
 import { addedBillInLocal, getPaid } from "../Utilities/Utilities";
 
 const BillDetailsPage = () => {
-  const { balance, setBalance } = use(PayContext);
+  const { balance, setBalance,user } = use(PayContext);
+  console.log(user);
   const allBill = useLoaderData();
   const { id } = useParams();
   const [billDetails, setBillDetails] = useState(null);

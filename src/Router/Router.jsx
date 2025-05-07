@@ -19,7 +19,11 @@ const router = createBrowserRouter([
       },
       {
         path: "/mybill",
-        element: <BillPage></BillPage>,
+        element: (
+          <PrivateRouter>
+            <BillPage></BillPage>
+          </PrivateRouter>
+        ),
         loader: () =>
           new Promise((resolve) => {
             setTimeout(() => {

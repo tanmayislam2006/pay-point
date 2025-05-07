@@ -6,6 +6,7 @@ import { Navigate, useLocation } from "react-router";
 const PrivateRouter = ({ children }) => {
   const location = useLocation();
   const { user, loading } = use(PayContext);
+
   if (loading) {
     <Loader />;
   }
