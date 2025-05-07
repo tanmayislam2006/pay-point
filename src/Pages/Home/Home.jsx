@@ -130,7 +130,7 @@ const Home = () => {
                   <div className="w-10 rounded-full">
                     <img
                       alt="USER PHOTO"
-                      src={user?.photoURL}
+                      src={user?.photoURL || "https://t4.ftcdn.net/jpg/02/29/75/83/360_F_229758328_7x8jwCwjtBMmC6rgFzLFhZoEpLobB6L8.jpg"}
                       
                     />
                     

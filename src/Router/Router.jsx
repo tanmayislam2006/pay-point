@@ -9,6 +9,7 @@ import Login from "../Layout/Login";
 import Register from "../Layout/Register";
 import Transiction from "../Pages/Transiction/Transiction";
 import Profile from "../Components/Profile/Profile";
+import Dashboard from "../Components/Dashboard/Dasboard";
 
 const router = createBrowserRouter([
   {
@@ -68,7 +69,7 @@ const router = createBrowserRouter([
         path: "/dashboard",
         element: (
           <PrivateRouter>
-            <h1>Dashboard is available</h1>
+           <Dashboard/>
           </PrivateRouter>
         ),
       },

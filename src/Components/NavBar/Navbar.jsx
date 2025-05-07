@@ -3,7 +3,6 @@ import { Link, NavLink } from "react-router";
 import Logo from "../../assets/logo.png";
 import { PayContext } from "../../Context/PayContext";
 import Loader from "../Loader/Loader";
-
 const Navbar = () => {
   const { user, logoutUser,balance } = use(PayContext);
   const link = (
@@ -114,7 +113,7 @@ const Navbar = () => {
             <div className="w-10 rounded-full">
               <img
                 alt="USER PHOTO"
-                src={user?.photoURL}
+                src={user?.photoURL || "https://t4.ftcdn.net/jpg/02/29/75/83/360_F_229758328_7x8jwCwjtBMmC6rgFzLFhZoEpLobB6L8.jpg"}
               />
             </div>
           </div>

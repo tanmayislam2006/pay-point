@@ -12,7 +12,7 @@ const Profile = () => {
           <img
             src={
               user?.photoURL ||
-              "https://i.ibb.co.com/60wvXZTV/images-q-tbn-ANd9-Gc-QIBCIShwg-Hcpdg-vp-Ef-Hu5-NZ-Ct-Rxg-5-Huxw-s.png"
+              "https://t4.ftcdn.net/jpg/02/29/75/83/360_F_229758328_7x8jwCwjtBMmC6rgFzLFhZoEpLobB6L8.jpg"
             }
             alt="Profile"
             className="w-24 h-24 rounded-full object-cover border-4 border-primary"

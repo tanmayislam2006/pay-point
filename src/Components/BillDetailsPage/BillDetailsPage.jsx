@@ -1,5 +1,5 @@
 import React, { use, useEffect, useState } from "react";
-import { Navigate, useLoaderData, useParams } from "react-router";
+import { Navigate, useLoaderData, useNavigate, useParams } from "react-router";
 import Loader from "../Loader/Loader";
 import NoBill from "../NoBiill/NoBill";
 import { PayContext } from "../../Context/PayContext";
@@ -11,6 +11,7 @@ import {
 } from "../Utilities/Utilities";
 
 const BillDetailsPage = () => {
+  const navigate =useNavigate('')
   let now = new Date();
   let date = now.toLocaleDateString("en-GB", {
     day: "2-digit",
@@ -56,6 +57,8 @@ const BillDetailsPage = () => {
         payCode,
       };
       addedPaidBillList(transiction);
+      navigate('/mybill')
+
     }
   };
   return (
