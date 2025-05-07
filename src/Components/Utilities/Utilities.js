@@ -7,7 +7,7 @@ const getPaid = () => {
   }
 };
 const addedBillInLocal = (id) => {
-  const addedBillList = getPaid();
+  const addedBillList = getPaid()
   if (addedBillList.includes(id)) {
     return;
   } else {

@@ -12,44 +12,44 @@ import {
 
 const BillDetailsPage = () => {
   const navigate =useNavigate('')
-  let now = new Date();
+  let now = new Date()
   let date = now.toLocaleDateString("en-GB", {
     day: "2-digit",
     month: "long",
     year: "numeric",
-  });
-  let time = now.toLocaleTimeString();
-  const payCode = Math.floor(100000 + Math.random() * 900000);
-  const { balance, setBalance } = use(PayContext);
-  const allBill = useLoaderData();
-  const { id } = useParams();
-  const [billDetails, setBillDetails] = useState(null);
+  })
+  let time = now.toLocaleTimeString()
+  const payCode = Math.floor(100000 + Math.random() * 900000)
+  const { balance, setBalance} = use(PayContext)
+  const allBill = useLoaderData()
+  const { id } = useParams()
+  const [billDetails, setBillDetails] = useState(null)
   useEffect(() => {
-    const getBill = allBill.find((bill) => bill.id == id);
+    const getBill = allBill.find((bill) => bill.id == id)
     if (getBill) {
-      setBillDetails(getBill);
+      setBillDetails(getBill)
     }
   }, [id, allBill]);
 
   if (!billDetails) {
-    return <NoBill></NoBill>;
+    return <NoBill></NoBill>
   }
 
   const handlePayNow = () => {
-    const getBillFormLocal = getPaid("billpay");
+    const getBillFormLocal = getPaid("billpay")
     const isPaid = getBillFormLocal.find(
       (localid) => localid == billDetails.id
     );
     if (isPaid) {
-      return toast.warn("Already Bill Paid");
+      return toast.warn("Already Bill Paid")
     } else {
       if (balance < billDetails?.amount) {
-        return toast.error("Insufuciant Balance");
+        return toast.error("Insufuciant Balance")
       }
-      const remaining = balance - billDetails?.amount;
+      const remaining = balance - billDetails?.amount
       setBalance(remaining);
-      toast.success("Bill Payment Successfully");
-      addedBillInLocal(billDetails?.id);
+      toast.success("Bill Payment Successfully")
+      addedBillInLocal(billDetails?.id)
       const transiction = {
         id: billDetails?.id,
         date,

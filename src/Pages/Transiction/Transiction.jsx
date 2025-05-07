@@ -34,7 +34,7 @@ const Transiction = () => {
                 key={bill.id}
                 className="bg-white shadow-lg rounded-lg p-6 flex flex-col lg:flex-row my-5 justify-between"
               >
-                {/* Bill Icon */}
+                {/* icon */}
                 <div className="flex items-center mb-4">
                   <img
                     src={bill.icon}
@@ -49,7 +49,7 @@ const Transiction = () => {
                   </div>
                 </div>
 
-                {/* Bill Details */}
+                {/*details */}
                 <p className="text-gray-800 font-bold mb-2">
                   Amount: ৳{bill.amount.toLocaleString()}
                 </p>
@@ -60,7 +60,7 @@ const Transiction = () => {
                   </span>
                 </p>
 
-                {/* Status */}
+                {/* status */}
                 <span className="bg-green-100 text-green-800 text-sm font-medium px-4 py-2 rounded-full self-start">
                   Paid
                 </span>

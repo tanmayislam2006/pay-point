@@ -11,28 +11,41 @@ import {
   Legend,
 } from "chart.js";
 import Aos from "aos";
-import "aos/dist/aos.css"; // Import AOS styles
+import "aos/dist/aos.css";
+import { getPaidBill } from "../Utilities/Utilities";
 
-// Register Chart.js components
-ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
+ChartJS.register(
+  CategoryScale,
+  LinearScale,
+  BarElement,
+  Title,
+  Tooltip,
+  Legend
+);
 
 const Dashboard = () => {
   const { user, balance, paid } = useContext(PayContext);
+  const getPaidBills = getPaidBill("paidBillList");
+  const payment = getPaidBills.length - 1;
+  console.log(payment);
 
-  // Initialize AOS
+
   useEffect(() => {
     Aos.init({
-      duration: 1000, // Animation duration in milliseconds
-      once: false, // Whether animation should happen only once
+      duration: 1000,
+      once: false,
     });
   }, []);
 
-  // Prepare data for the chart
   const spendingData = [
-    { month: "January", amount: 500 },
-    { month: "February", amount: 300 },
-    { month: "March", amount: 700 },
-    { month: "April", amount: 400 },
+    { month: "January", amount: 1500 },
+    { month: "February", amount: 1300 },
+    { month: "March", amount: 7000 },
+    { month: "April", amount: 1400 },
+    { month: "May", amount: 3700 },
+    { month: "June", amount: 2400 },
+    { month: "July", amount: 1700 },
+    { month: "August", amount: 8400 },
   ];
 
   const chartData = {
@@ -41,9 +54,7 @@ const Dashboard = () => {
       {
         label: "Monthly Expenses (৳)",
         data: spendingData.map((data) => data.amount),
-        backgroundColor: "rgba(75, 192, 192, 0.6)",
-        borderColor: "rgba(75, 192, 192, 1)",
-        borderWidth: 1,
+        backgroundColor: "#FF2D55",
       },
     ],
   };
@@ -66,8 +77,6 @@ const Dashboard = () => {
       <h2 className="text-3xl font-bold text-center mb-6" data-aos="fade-down">
         Dashboard
       </h2>
-
-      {/* User Overview */}
       <div
         className="bg-white shadow-lg rounded-lg p-6 mb-6"
         data-aos="fade-up"
@@ -75,11 +84,14 @@ const Dashboard = () => {
         <h3 className="text-2xl font-bold mb-4">
           Welcome, {user?.displayName || "User"}!
         </h3>
-        <p className="text-gray-600">Email: {user?.email || "example@email.com"}</p>
-        <p className="text-gray-600">Current Balance: ৳{balance.toLocaleString()}</p>
+        <p className="text-gray-600">
+          Email: {user?.email || "example@email.com"}
+        </p>
+        <p className="text-gray-600">
+          Current Balance: ৳{balance.toLocaleString()}
+        </p>
       </div>
 
-      {/* Recent Transactions */}
       <div
         className="bg-white shadow-lg rounded-lg p-6 mb-6"
         data-aos="fade-right"
@@ -101,7 +113,6 @@ const Dashboard = () => {
         )}
       </div>
 
-      {/* Spending Trends Chart */}
       <div
         className="bg-white shadow-lg rounded-lg p-6 mb-6"
         data-aos="fade-left"
@@ -110,7 +121,6 @@ const Dashboard = () => {
         <Bar data={chartData} options={chartOptions} />
       </div>
 
-      {/* Upcoming Bills */}
       <div
         className="bg-white shadow-lg rounded-lg p-6 mb-6"
         data-aos="zoom-in"
@@ -119,11 +129,7 @@ const Dashboard = () => {
         <p className="text-gray-600">Feature coming soon...</p>
       </div>
 
-      {/* Financial Insights */}
-      <div
-        className="bg-white shadow-lg rounded-lg p-6"
-        data-aos="flip-up"
-      >
+      <div className="bg-white shadow-lg rounded-lg p-6" data-aos="flip-up">
         <h3 className="text-2xl font-bold mb-4">Financial Insights</h3>
         <p className="text-gray-600">Feature coming soon...</p>
       </div>

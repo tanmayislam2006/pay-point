@@ -2,7 +2,10 @@ import React, { useContext, useState } from "react";
 import CoolBg from "../assets/cool-bg.png";
 import { Link, useLocation, useNavigate } from "react-router";
 import { PayContext } from "../Context/PayContext";
+
+import { FaRegEyeSlash,FaRegEye  } from "react-icons/fa";
 import swal from "sweetalert";
+import Navbar from "../Components/NavBar/Navbar";
 
 const Login = () => {
   const location = useLocation();
@@ -10,6 +13,7 @@ const Login = () => {
   const { googleLogin, loginUser } = useContext(PayContext);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPass,setShowPass]=useState(false)
 
   const handleGoogleLogin = () => {
     googleLogin()
@@ -36,6 +40,7 @@ const Login = () => {
   };
 
   return (
+    <><Navbar/>
     <div
       className="flex items-center justify-center min-h-screen bg-no-repeat bg-cover bg-center"
       style={{ backgroundImage: `url(${CoolBg})` }}
@@ -66,7 +71,7 @@ const Login = () => {
           </div>
 
           {/* Password Field */}
-          <div className="mb-4">
+          <div className="mb-4 relative">
             <label
               htmlFor="password"
               className="block text-gray-700 font-medium mb-2"
@@ -74,7 +79,7 @@ const Login = () => {
               Password <span className="text-red-700">*</span>
             </label>
             <input
-              type="password"
+              type={showPass?"text":"password"}
               id="password"
               placeholder="Enter your password"
               className="w-full px-4 py-2 border border-gray-400 rounded-lg focus:outline-none"
@@ -82,6 +87,7 @@ const Login = () => {
               onChange={(e) => setPassword(e.target.value)}
               required
             />
+            <button onClick={()=>setShowPass(!showPass)} className="absolute right-6 bottom-3 cursor-pointer">{showPass?<FaRegEyeSlash size={20}/>:<FaRegEye size={20}/>}</button>
           </div>
 
           {/* Login Button */}
@@ -141,6 +147,7 @@ const Login = () => {
         </p>
       </div>
     </div>
+    </>
   );
 };
 

@@ -10,6 +10,7 @@ import Register from "../Layout/Register";
 import Transiction from "../Pages/Transiction/Transiction";
 import Profile from "../Components/Profile/Profile";
 import Dashboard from "../Components/Dashboard/Dasboard";
+import Update from "../Components/Update/Update";
 
 const router = createBrowserRouter([
   {
@@ -70,6 +71,14 @@ const router = createBrowserRouter([
         element: (
           <PrivateRouter>
            <Dashboard/>
+          </PrivateRouter>
+        ),
+      },
+      {
+        path: "/update",
+        element: (
+          <PrivateRouter>
+           <Update/>
           </PrivateRouter>
         ),
       },

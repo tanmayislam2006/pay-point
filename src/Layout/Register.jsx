@@ -3,6 +3,8 @@ import { Link, useLocation, useNavigate } from "react-router";
 import { PayContext } from "../Context/PayContext";
 import swal from "sweetalert";
 import CoolBg from "../assets/cool-bg.png";
+import { FaRegEyeSlash,FaRegEye  } from "react-icons/fa";
+import Navbar from "../Components/NavBar/Navbar";
 
 const Register = () => {
   const { googleLogin, createUser, error, setError, updateUser, setUser } =
@@ -11,6 +13,7 @@ const Register = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const [passwordError, setPasswordError] = useState("");
+  const [showPass, setShowPass] = useState(false);
 
   const handleGoogleLogin = () => {
     googleLogin()
@@ -73,6 +76,8 @@ const Register = () => {
   };
 
   return (
+    <>
+<Navbar/>
     <div
       className="flex items-center justify-center min-h-screen bg-no-repeat bg-cover bg-center"
       style={{ backgroundImage: `url(${CoolBg})` }}
@@ -136,7 +141,7 @@ const Register = () => {
           </div>
 
           {/* Password Field */}
-          <div className="mb-4">
+          <div className="mb-4 relative">
             <label
               htmlFor="password"
               className="block text-gray-700 font-medium mb-2"
@@ -144,7 +149,7 @@ const Register = () => {
               Password <span className="text-red-700">*</span>
             </label>
             <input
-              type="password"
+              type={showPass ? "text" : "password"}
               id="password"
               name="password"
               placeholder="Enter your password"
@@ -155,6 +160,12 @@ const Register = () => {
             {passwordError && (
               <p className="text-red-600 text-sm mt-1">{passwordError}</p>
             )}
+            <button
+              onClick={() => setShowPass(!showPass)}
+              className="absolute right-6 bottom-3 cursor-pointer"
+            >
+              {showPass ? <FaRegEyeSlash size={20} /> : <FaRegEye size={20} />}
+            </button>
           </div>
 
           {/* Error Message */}
@@ -219,6 +230,7 @@ const Register = () => {
         </p>
       </div>
     </div>
+    </>
   );
 };
 
