@@ -5,7 +5,9 @@ import swal from "sweetalert";
 import CoolBg from "../assets/cool-bg.png";
 
 const Register = () => {
-  const { googleLogin, createUser, error, setError } = useContext(PayContext);
+  const { googleLogin, createUser, error, setError, updateUser, setUser } =
+    useContext(PayContext);
+
   const location = useLocation();
   const navigate = useNavigate();
   const [passwordError, setPasswordError] = useState("");
@@ -13,7 +15,7 @@ const Register = () => {
   const handleGoogleLogin = () => {
     googleLogin()
       .then((result) => {
-        setError(""); 
+        setError("");
         navigate(location?.state || "/");
         swal("Registration Successful!", "You are now logged in.", "success");
       })
@@ -55,12 +57,18 @@ const Register = () => {
 
     createUser(email, password)
       .then((result) => {
-        setError(""); 
+        const user = result.user;
+        updateUser({ displayName: fullName, photoURL: photoURL })
+          .then(() => {
+            setUser({ ...user, displayName: fullName, photoURL: photoURL });
+          })
+          .catch((err) => setError(err.message));
+        setError("");
         swal("Registration Successful!", `Welcome, ${fullName}!`, "success");
         navigate(location?.state || "/");
       })
       .catch((error) => {
-        setError(error.message); 
+        setError(error.message);
       });
   };
 

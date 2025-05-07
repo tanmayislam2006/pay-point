@@ -8,6 +8,7 @@ import PrivateRouter from "./PrivateRouter";
 import Login from "../Layout/Login";
 import Register from "../Layout/Register";
 import Transiction from "../Pages/Transiction/Transiction";
+import Profile from "../Components/Profile/Profile";
 
 const router = createBrowserRouter([
   {
@@ -40,7 +41,7 @@ const router = createBrowserRouter([
         path: "/myprofile",
         element: (
           <PrivateRouter>
-            <h1>this is my profile</h1>
+            <Profile/>
           </PrivateRouter>
         ),
         

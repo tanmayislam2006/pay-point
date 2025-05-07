@@ -8,6 +8,7 @@ import {
    signInWithEmailAndPassword,
    signInWithPopup,
    signOut,
+   updateProfile,
 } from "firebase/auth";
 import auth from "../Firebase/firebase.init";
 const googleProvider = new GoogleAuthProvider();
@@ -33,6 +34,9 @@ const PayContextProvider = ({ children }) => {
     setLoading(true)
     signOut(auth)
   }
+  const updateUser =(updateData)=>{
+    return updateProfile(auth.currentUser ,updateData)
+  }
   useEffect(() => {
     const userDetails = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser);
@@ -55,7 +59,8 @@ const PayContextProvider = ({ children }) => {
     balance,
     setBalance,
     paid,
-    setPaid
+    setPaid,
+    updateUser
    };
   return <PayContext value={information}>{children}</PayContext>;
 };
