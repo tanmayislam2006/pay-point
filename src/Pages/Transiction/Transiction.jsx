@@ -1,11 +1,12 @@
 import React, { useEffect } from "react";
 import { useLoaderData } from "react-router";
-import { getPaid } from "../../Components/Utilities/Utilities";
+import { getPaid, getPaidBill } from "../../Components/Utilities/Utilities";
 import Aos from "aos";
 
 const Transiction = () => {
   const allBill = useLoaderData();
   const paidBillIds = getPaid();
+  const transictions = getPaidBill("paidBillList");
 
   useEffect(() => {
     Aos.init({
@@ -23,46 +24,49 @@ const Transiction = () => {
       </h2>
       {paidBills.length > 0 ? (
         <div className="">
-          {paidBills.map((bill) => (
-            <div
-              data-aos="fade-left"
-              key={bill.id}
-              className="bg-white shadow-lg rounded-lg p-6 flex gap-5 justify-between my-5 "
-            >
-              {/* Bill Icon */}
-              <div className="flex items-center mb-4">
-                <img
-                  src={bill.icon}
-                  alt={bill.bill_type}
-                  className="w-12 h-12 mr-4"
-                />
-                <div>
-                  <h4 className="text-xl font-semibold">{bill.organization}</h4>
-                  <p className="text-gray-600 capitalize">{bill.bill_type}</p>
+          {paidBills.map((bill) => {
+            const transaction = transictions.find(
+              (payment) => payment.id == bill.id
+            );
+            return (
+              <div
+                data-aos="fade-left"
+                key={bill.id}
+                className="bg-white shadow-lg rounded-lg p-6 flex flex-col lg:flex-row my-5 justify-between"
+              >
+                {/* Bill Icon */}
+                <div className="flex items-center mb-4">
+                  <img
+                    src={bill.icon}
+                    alt={bill.bill_type}
+                    className="w-12 h-12 mr-4"
+                  />
+                  <div>
+                    <h4 className="text-xl font-semibold">
+                      {bill.organization}
+                    </h4>
+                    <p className="text-gray-600 capitalize">{bill.bill_type}</p>
+                  </div>
                 </div>
-              </div>
 
-              {/* Bill Details */}
-              <p className="text-gray-800 font-bold mb-2">
-                Amount: ৳{bill.amount.toLocaleString()}
-              </p>
-              <p className="text-gray-600 mb-4">
-                Paid On:{" "}
-                <span className="font-semibold text-gray-800">
-                  {new Date(bill["due-date"]).toLocaleDateString("en-GB", {
-                    day: "2-digit",
-                    month: "long",
-                    year: "numeric",
-                  })}
+                {/* Bill Details */}
+                <p className="text-gray-800 font-bold mb-2">
+                  Amount: ৳{bill.amount.toLocaleString()}
+                </p>
+                <p className="text-gray-600 mb-4">
+                  Paid On:{" "}
+                  <span className="font-semibold text-gray-800">
+                    {transaction?.date} at {transaction?.time}
+                  </span>
+                </p>
+
+                {/* Status */}
+                <span className="bg-green-100 text-green-800 text-sm font-medium px-4 py-2 rounded-full self-start">
+                  Paid
                 </span>
-              </p>
-
-              {/* Status */}
-              <span className="bg-green-100 text-green-800 text-sm font-medium px-4 py-2 rounded-full self-start">
-                Paid
-              </span>
-            </div>
-          ))}
+              </div>
+            );
+          })}
         </div>
       ) : (
         <p className="text-gray-600 text-center">No transactions found.</p>

@@ -4,9 +4,21 @@ import Loader from "../Loader/Loader";
 import NoBill from "../NoBiill/NoBill";
 import { PayContext } from "../../Context/PayContext";
 import { toast } from "react-toastify";
-import { addedBillInLocal, getPaid } from "../Utilities/Utilities";
+import {
+  addedBillInLocal,
+  addedPaidBillList,
+  getPaid,
+} from "../Utilities/Utilities";
 
 const BillDetailsPage = () => {
+  let now = new Date();
+  let date = now.toLocaleDateString("en-GB", {
+    day: "2-digit",
+    month: "long",
+    year: "numeric",
+  });
+  let time = now.toLocaleTimeString();
+  const payCode = Math.floor(100000 + Math.random() * 900000);
   const { balance, setBalance } = use(PayContext);
   const allBill = useLoaderData();
   const { id } = useParams();
@@ -37,6 +49,13 @@ const BillDetailsPage = () => {
       setBalance(remaining);
       toast.success("Bill Payment Successfully");
       addedBillInLocal(billDetails?.id);
+      const transiction = {
+        id: billDetails?.id,
+        date,
+        time,
+        payCode,
+      };
+      addedPaidBillList(transiction);
     }
   };
   return (
