@@ -39,7 +39,7 @@ const PayContextProvider = ({ children }) => {
       setLoading(false)
     });
     return () => {
-      userDetails;
+      userDetails();
     };
   }, []);
   const information = {

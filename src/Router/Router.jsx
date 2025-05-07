@@ -7,6 +7,7 @@ import BillDetailsPage from "../Components/BillDetailsPage/BillDetailsPage";
 import PrivateRouter from "./PrivateRouter";
 import Login from "../Layout/Login";
 import Register from "../Layout/Register";
+import Transiction from "../Pages/Transiction/Transiction";
 
 const router = createBrowserRouter([
   {
@@ -42,14 +43,25 @@ const router = createBrowserRouter([
             <h1>this is my profile</h1>
           </PrivateRouter>
         ),
+        
       },
       {
         path: "/transiction",
         element: (
           <PrivateRouter>
-            <h1>Transiction is available</h1>
+           <Transiction/>
           </PrivateRouter>
         ),
+        loader: () =>
+          new Promise((resolve) => {
+            setTimeout(() => {
+              fetch("/billdata.json")
+                .then((res) => res.json())
+                .then(resolve)
+                .catch((err) => console.log(err));
+            }, 100);
+          }),
+        hydrateFallbackElement: <Loader></Loader>,
       },
       {
         path: "/dashboard",

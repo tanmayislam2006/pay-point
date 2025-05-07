@@ -7,8 +7,7 @@ import { toast } from "react-toastify";
 import { addedBillInLocal, getPaid } from "../Utilities/Utilities";
 
 const BillDetailsPage = () => {
-  const { balance, setBalance,user } = use(PayContext);
-  console.log(user);
+  const { balance, setBalance } = use(PayContext);
   const allBill = useLoaderData();
   const { id } = useParams();
   const [billDetails, setBillDetails] = useState(null);
@@ -24,7 +23,7 @@ const BillDetailsPage = () => {
   }
 
   const handlePayNow = () => {
-    const getBillFormLocal = getPaid();
+    const getBillFormLocal = getPaid("billpay");
     const isPaid = getBillFormLocal.find(
       (localid) => localid == billDetails.id
     );
@@ -37,7 +36,7 @@ const BillDetailsPage = () => {
       const remaining = balance - billDetails?.amount;
       setBalance(remaining);
       toast.success("Bill Payment Successfully");
-      addedBillInLocal(billDetails?.id)
+      addedBillInLocal(billDetails?.id);
     }
   };
   return (
