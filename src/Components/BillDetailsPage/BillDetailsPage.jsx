@@ -1,12 +1,16 @@
-import React, { useEffect, useState } from "react";
-import { useLoaderData, useParams } from "react-router";
+import React, { use, useEffect, useState } from "react";
+import { Navigate, useLoaderData, useParams } from "react-router";
 import Loader from "../Loader/Loader";
+import NoBill from "../NoBiill/NoBill";
+import { PayContext } from "../../Context/PayContext";
+import { toast } from "react-toastify";
+import { addedBillInLocal, getPaid } from "../Utilities/Utilities";
 
 const BillDetailsPage = () => {
+  const { balance, setBalance } = use(PayContext);
   const allBill = useLoaderData();
   const { id } = useParams();
   const [billDetails, setBillDetails] = useState(null);
-
   useEffect(() => {
     const getBill = allBill.find((bill) => bill.id == id);
     if (getBill) {
@@ -15,17 +19,34 @@ const BillDetailsPage = () => {
   }, [id, allBill]);
 
   if (!billDetails) {
-    return <Loader></Loader>;
+    return <NoBill></NoBill>;
   }
 
+  const handlePayNow = () => {
+    const getBillFormLocal = getPaid();
+    const isPaid = getBillFormLocal.find(
+      (localid) => localid == billDetails.id
+    );
+    if (isPaid) {
+      return toast.warn("Already Bill Paid");
+    } else {
+      if (balance < billDetails?.amount) {
+        return toast.error("Insufuciant Balance");
+      }
+      const remaining = balance - billDetails?.amount;
+      setBalance(remaining);
+      toast.success("Bill Payment Successfully");
+      addedBillInLocal(billDetails?.id)
+    }
+  };
   return (
     <div className="max-w-4xl mx-auto p-6">
       <div className="bg-white shadow-lg rounded-lg overflow-hidden flex flex-col md:flex-row md:py-20">
         {/* Left Section: Image */}
         <div className="md:w-1/2 flex justify-center items-center bg-gray-100 p-6">
           <img
-            src={billDetails.icon}
-            alt={billDetails.bill_type}
+            src={billDetails?.icon}
+            alt={billDetails?.bill_type}
             className="w-32 h-32 object-contain"
           />
         </div>
@@ -33,13 +54,16 @@ const BillDetailsPage = () => {
         {/* Right Section: Details */}
         <div className="md:w-1/2 p-6">
           <h2 className="text-2xl font-bold text-gray-800 mb-4">
-            {billDetails.organization}
+            {billDetails?.organization}
           </h2>
           <p className="text-lg text-gray-600 capitalize mb-2">
-            {billDetails.bill_type}
+            {billDetails?.bill_type}
           </p>
           <p className="text-lg font-semibold text-gray-800 mb-2">
-            Amount: <span className="text-primary">৳{billDetails.amount.toLocaleString()}</span>
+            Amount:{" "}
+            <span className="text-primary">
+              ৳{billDetails.amount.toLocaleString()}
+            </span>
           </p>
           <p className="text-lg text-gray-600 mb-4">
             Due Date:{" "}
@@ -51,7 +75,10 @@ const BillDetailsPage = () => {
               })}
             </span>
           </p>
-          <button className="bg-primary cursor-pointer text-white px-6 py-2 rounded-lg ">
+          <button
+            onClick={handlePayNow}
+            className="bg-primary cursor-pointer text-white px-6 py-2 rounded-lg "
+          >
             Pay Bill
           </button>
         </div>

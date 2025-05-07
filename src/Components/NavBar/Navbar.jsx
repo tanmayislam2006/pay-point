@@ -2,6 +2,7 @@ import React, { use } from "react";
 import { Link, NavLink } from "react-router";
 import Logo from "../../assets/logo.png";
 import { PayContext } from "../../Context/PayContext";
+import Loader from "../Loader/Loader";
 
 const Navbar = () => {
   const { user, logoutUser,balance } = use(PayContext);
@@ -112,8 +113,8 @@ const Navbar = () => {
           >
             <div className="w-10 rounded-full">
               <img
-                alt="Tailwind CSS Navbar component"
-                src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp"
+                alt="USER PHOTO"
+                src={user?.photoURL}
               />
             </div>
           </div>
