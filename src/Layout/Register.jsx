@@ -2,10 +2,10 @@ import React, { useState, useContext } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import { PayContext } from "../Context/PayContext";
 import swal from "sweetalert";
-import CoolBg from "../assets/cool-bg.png"
+import CoolBg from "../assets/cool-bg.png";
 
 const Register = () => {
-  const { googleLogin, createUser } = useContext(PayContext);
+  const { googleLogin, createUser, error, setError } = useContext(PayContext);
   const location = useLocation();
   const navigate = useNavigate();
   const [passwordError, setPasswordError] = useState("");
@@ -13,6 +13,7 @@ const Register = () => {
   const handleGoogleLogin = () => {
     googleLogin()
       .then((result) => {
+        setError(""); 
         navigate(location?.state || "/");
         swal("Registration Successful!", "You are now logged in.", "success");
       })
@@ -45,6 +46,8 @@ const Register = () => {
     const photoURL = form.photoURL.value;
     const password = form.password.value;
 
+    setError("");
+
     if (passwordError) {
       swal("Invalid Password", passwordError, "error");
       return;
@@ -52,13 +55,12 @@ const Register = () => {
 
     createUser(email, password)
       .then((result) => {
+        setError(""); 
         swal("Registration Successful!", `Welcome, ${fullName}!`, "success");
         navigate(location?.state || "/");
-        
       })
       .catch((error) => {
-        swal("Registration Failed", error.message, "error");
-        console.error(error.message);
+        setError(error.message); 
       });
   };
 
@@ -90,6 +92,7 @@ const Register = () => {
             />
           </div>
 
+          {/* Email Field */}
           <div className="mb-4">
             <label
               htmlFor="email"
@@ -146,6 +149,9 @@ const Register = () => {
             )}
           </div>
 
+          {/* Error Message */}
+          {error && <p className="text-red-600 text-sm mb-4">{error}</p>}
+
           {/* Register Button */}
           <button
             type="submit"
@@ -165,7 +171,7 @@ const Register = () => {
         <button
           onClick={handleGoogleLogin}
           type="submit"
-          class="btn bg-white text-black border-[#e5e5e5] w-full"
+          className="btn bg-white text-black border-[#e5e5e5] w-full"
         >
           <svg
             aria-label="Google logo"

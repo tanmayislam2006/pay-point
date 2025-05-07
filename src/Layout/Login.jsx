@@ -1,37 +1,50 @@
-import React, { use } from "react";
-import CoolBg from "../assets/cool-bg.png"
+import React, { useContext, useState } from "react";
+import CoolBg from "../assets/cool-bg.png";
 import { Link, useLocation, useNavigate } from "react-router";
 import { PayContext } from "../Context/PayContext";
 import swal from "sweetalert";
+
 const Login = () => {
   const location = useLocation();
-  const navigate = useNavigate("");
-  const { googleLogin,setUser } = use(PayContext);
+  const navigate = useNavigate();
+  const { googleLogin, loginUser } = useContext(PayContext);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
   const handleGoogleLogin = () => {
     googleLogin()
       .then((result) => {
         navigate(location?.state || "/");
-        swal.fire({
-            title: "Log In Sccessfully",
-            text: `Congratulation  user`,
-            icon: "success",
-        });
-            setUser(result)
+        swal("Log In Successfully", "Welcome back!", "success");
       })
       .catch((error) => {
+        console.error(error.message);
         swal("Log in Failed", error.message, "error");
       });
   };
+  const handleLogin = (e) => {
+    e.preventDefault();
+    loginUser(email, password)
+      .then((result) => {
+        navigate(location?.state || "/");
+        swal("Log In Successfully", "Welcome back!", "success");
+      })
+      .catch((error) => {
+        console.error(error.message);
+        swal("Log in Failed", error.message, "error");
+      });
+  };
+
   return (
     <div
-      className="flex items-center justify-center min-h-screen bg-no-repeat bg-cover bg-center "
+      className="flex items-center justify-center min-h-screen bg-no-repeat bg-cover bg-center"
       style={{ backgroundImage: `url(${CoolBg})` }}
     >
       <div className="bg-white shadow-lg rounded-lg p-8 max-w-md w-full">
         <h2 className="text-2xl font-bold text-center text-gray-800 mb-6">
           Welcome Back
         </h2>
-        <form>
+        <form onSubmit={handleLogin}>
           {/* Email Field */}
           <div className="mb-4">
             <label
@@ -45,7 +58,10 @@ const Login = () => {
               type="email"
               id="email"
               placeholder="Enter your email"
-              className="w-full px-4 py-2  border border-gray-400 rounded-lg focus:outline-none "
+              className="w-full px-4 py-2 border border-gray-400 rounded-lg focus:outline-none"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
             />
           </div>
 
@@ -61,7 +77,10 @@ const Login = () => {
               type="password"
               id="password"
               placeholder="Enter your password"
-              className="w-full px-4 py-2 border border-gray-400 rounded-lg focus:outline-none "
+              className="w-full px-4 py-2 border border-gray-400 rounded-lg focus:outline-none"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
             />
           </div>
 
@@ -81,8 +100,8 @@ const Login = () => {
         {/* Google Login */}
         <button
           onClick={handleGoogleLogin}
-          type="submit"
-          class="btn bg-white text-black border-[#e5e5e5] w-full"
+          type="button"
+          className="btn bg-white text-black border-[#e5e5e5] w-full"
         >
           <svg
             aria-label="Google logo"
@@ -117,7 +136,7 @@ const Login = () => {
         <p className="text-center text-gray-600 mt-6">
           Don't have an account?{" "}
           <Link to="/register" className="text-primary font-medium">
-            Sign Up
+            Register
           </Link>
         </p>
       </div>
