@@ -11,11 +11,13 @@ import Transiction from "../Pages/Transiction/Transiction";
 import Profile from "../Components/Profile/Profile";
 import Dashboard from "../Components/Dashboard/Dasboard";
 import Update from "../Components/Update/Update";
+import Error from "../Pages/Error/Error";
 
 const router = createBrowserRouter([
   {
     path: "/",
     element: <MainLayOut />,
+    errorElement:<Error/>,
     children: [
       {
         index: true,
