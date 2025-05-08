@@ -100,16 +100,17 @@ const router = createBrowserRouter([
           }),
         hydrateFallbackElement: <Loader></Loader>,
       },
+      {
+        path: "/login",
+        element: <Login></Login>,
+      },
+      {
+        path: "/register",
+        element: <Register />,
+      },
     ],
   },
-  {
-    path: "/login",
-    element: <Login></Login>,
-  },
-  {
-    path: "/register",
-    element: <Register />,
-  },
+
 ]);
 
 export default router;

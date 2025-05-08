@@ -1,26 +1,61 @@
-import React, { useEffect } from "react";
+import React, { use, useEffect, useState } from "react";
 import { Link, useLoaderData } from "react-router";
 import "aos/dist/aos.css";
 import AOS from "aos";
 import { getPaid } from "../../Components/Utilities/Utilities";
+import { PayContext } from "../../Context/PayContext";
 
 const BillPage = () => {
-  const allBill = useLoaderData()
-  const paidBillIds = getPaid("billpay")
+  const allBill = useLoaderData();
+  const paidBillIds = getPaid("billpay");
+  const [selectedCategory, setSelectedCategory] = useState("all");
+ const {total}=use(PayContext)
 
   useEffect(() => {
     AOS.init({
       duration: 1000,
       once: false,
     });
-  }, [])
+  }, []);
+
+  const filteredBills =
+    selectedCategory === "all"
+      ? allBill
+      : allBill.filter((bill) => bill.bill_type === selectedCategory);
 
   return (
     <div className="p-6">
       <h3 className="text-3xl font-bold text-center mb-6">Upcoming Bills</h3>
+
+      
+      <div className="mb-6 flex justify-between ">
+        <h3 className="hidden md:block text-xl">Bills</h3>
+<div className="md:flex justify-between gap-4 items-center">
+  <p className="text-xl font-bold">Total Pay : {total}</p>
+<label htmlFor="category" className="mr-4 font-semibold">
+          Sort by Category:
+        </label>
+        <select
+          id="category"
+          value={selectedCategory}
+          onChange={(e) => setSelectedCategory(e.target.value)}
+          className="border border-gray-300 rounded-md px-4 py-2"
+        >
+          <option value="all">All</option>
+          <option value="electricity">Electricity</option>
+          <option value="gas">Gas</option>
+          <option value="internet">Internet</option>
+          <option value="college fee">College Fee</option>
+          <option value="tuition">Tuition</option>
+          <option value="credit card bill">Credit Card Bill</option>
+          
+        </select>
+</div>
+      </div>
+
       <div className="max-w-5xl mx-auto">
-        {allBill.map((bill) => {
-          const isPaid = paidBillIds.includes(bill.id)
+        {filteredBills.map((bill) => {
+          const isPaid = paidBillIds.includes(bill.id);
           return (
             <div
               key={bill.id}

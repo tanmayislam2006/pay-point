@@ -1,10 +1,10 @@
 import React from "react";
-import Logo from "../../assets/logo.png";
-import Swiper from 'react-id-swiper';
 import Slider from "../Slider/Slider";
+import CoolBg from "../../assets/cool-bg.png";
 const Hero = () => {
   return (
-    <div className="bg-primary py-40 flex flex-col-reverse md:flex-row">
+    <div className="bg-cover bg-center bg-no-repeat rounded-kg py-40 flex flex-col-reverse md:flex-row"
+      style={{ backgroundImage: `url(${CoolBg})` }}>
       <div className="flex flex-col justify-center items-center lg:items-start lg:ml-10 gap-3">
         <h1 className="text-2xl md:text-4xl font-bold max-w-lg text-center lg:text-left text-white">
           Pay Smarter. Live Better. Welcome to PayPoint.

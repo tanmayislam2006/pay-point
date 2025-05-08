@@ -51,13 +51,19 @@ const Update = () => {
                         required
                     />
                 </div>
-                <button
-                    type="submit"
-                    className="w-full bg-primary cursor-pointer text-white py-2 px-4 rounded-md  "
+            <button type='submit'
+                    className="w-1/2 mx-auto flex justify-center bg-primary cursor-pointer text-white py-2 px-4 rounded-md  "
                 >
                     Update Profile
                 </button>
+
             </form>
+            <button
+            onClick={()=>navigate(-1)}
+                    className="w-1/2 flex justify-center  mx-auto my-3  bg-primary cursor-pointer text-white py-2 px-4 rounded-md  "
+                >
+                    Go Back
+                </button>
         </div>
     );
 };

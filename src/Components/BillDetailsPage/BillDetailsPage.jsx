@@ -20,7 +20,7 @@ const BillDetailsPage = () => {
   })
   let time = now.toLocaleTimeString()
   const payCode = Math.floor(100000 + Math.random() * 900000)
-  const { balance, setBalance} = use(PayContext)
+  const { balance, setBalance,total,setTotal} = use(PayContext)
   const allBill = useLoaderData()
   const { id } = useParams()
   const [billDetails, setBillDetails] = useState(null)
@@ -47,6 +47,8 @@ const BillDetailsPage = () => {
         return toast.error("Insufuciant Balance")
       }
       const remaining = balance - billDetails?.amount
+      const lastTotal =total+billDetails?.amount
+      setTotal(lastTotal);
       setBalance(remaining);
       toast.success("Bill Payment Successfully")
       addedBillInLocal(billDetails?.id)

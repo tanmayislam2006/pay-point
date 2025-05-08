@@ -5,7 +5,6 @@ import { PayContext } from "../Context/PayContext";
 
 import { FaRegEyeSlash,FaRegEye  } from "react-icons/fa";
 import swal from "sweetalert";
-import Navbar from "../Components/NavBar/Navbar";
 
 const Login = () => {
   const location = useLocation();
@@ -40,12 +39,12 @@ const Login = () => {
   };
 
   return (
-    <><Navbar/>
+    <>
     <div
-      className="flex items-center justify-center min-h-screen bg-no-repeat bg-cover bg-center"
+      className="flex items-center justify-center  bg-no-repeat bg-cover bg-center"
       style={{ backgroundImage: `url(${CoolBg})` }}
     >
-      <div className="bg-white shadow-lg rounded-lg p-8 max-w-md w-full">
+      <div className="bg-white shadow-lg rounded-lg my-12 p-8 max-w-md w-full">
         <h2 className="text-2xl font-bold text-center text-gray-800 mb-6">
           Welcome Back
         </h2>

@@ -4,7 +4,6 @@ import { PayContext } from "../Context/PayContext";
 import swal from "sweetalert";
 import CoolBg from "../assets/cool-bg.png";
 import { FaRegEyeSlash,FaRegEye  } from "react-icons/fa";
-import Navbar from "../Components/NavBar/Navbar";
 
 const Register = () => {
   const { googleLogin, createUser, error, setError, updateUser, setUser } =
@@ -77,7 +76,6 @@ const Register = () => {
 
   return (
     <>
-<Navbar/>
     <div
       className="flex items-center justify-center min-h-screen bg-no-repeat bg-cover bg-center"
       style={{ backgroundImage: `url(${CoolBg})` }}
@@ -141,7 +139,7 @@ const Register = () => {
           </div>
 
           {/* Password Field */}
-          <div className="mb-4 relative">
+          <div className="mb-4 relative ">
             <label
               htmlFor="password"
               className="block text-gray-700 font-medium mb-2"
@@ -157,9 +155,7 @@ const Register = () => {
               onChange={handlePasswordChange}
               required
             />
-            {passwordError && (
-              <p className="text-red-600 text-sm mt-1">{passwordError}</p>
-            )}
+            
             <button
               onClick={() => setShowPass(!showPass)}
               className="absolute right-6 bottom-3 cursor-pointer"
@@ -169,6 +165,9 @@ const Register = () => {
           </div>
 
           {/* Error Message */}
+          {passwordError && (
+              <p className="text-red-600 text-sm mt-1">{passwordError}</p>
+            )}
           {error && <p className="text-red-600 text-sm mb-4">{error}</p>}
 
           {/* Register Button */}
@@ -230,6 +229,7 @@ const Register = () => {
         </p>
       </div>
     </div>
+
     </>
   );
 };

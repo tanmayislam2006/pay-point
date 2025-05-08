@@ -18,6 +18,7 @@ const PayContextProvider = ({ children }) => {
    const [error ,setError]=useState('')
    const [balance,setBalance]=useState(10000)
    const [paid,setPaid]=useState([])
+   const [total,setTotal]=useState(0)
   const googleLogin = () => {
     setLoading(true)
     return signInWithPopup(auth, googleProvider);
@@ -60,7 +61,10 @@ const PayContextProvider = ({ children }) => {
     setBalance,
     paid,
     setPaid,
-    updateUser
+    updateUser,
+    total,
+    setTotal
+
    };
   return <PayContext value={information}>{children}</PayContext>;
 };

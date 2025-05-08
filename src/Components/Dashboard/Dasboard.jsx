@@ -26,8 +26,9 @@ ChartJS.register(
 const Dashboard = () => {
   const { user, balance, paid } = useContext(PayContext);
   const getPaidBills = getPaidBill("paidBillList");
-  const payment = getPaidBills.length - 1;
-  console.log(payment);
+  const lastIndex = getPaidBills.length - 1;
+  const lastPayment =getPaidBills[lastIndex]
+
 
 
   useEffect(() => {
@@ -99,14 +100,20 @@ const Dashboard = () => {
         <h3 className="text-2xl font-bold mb-4">Recent Transactions</h3>
         {paid.length > 0 ? (
           <ul>
-            {paid.slice(0, 5).map((transaction, index) => (
+            {/* {getPaidBills.map((transaction, index) => (
               <li key={index} className="mb-2">
                 <p className="text-gray-800 font-bold">
-                  {transaction.date} - ৳{transaction.amount}
+                  {transaction.date} - {transaction?.time}
                 </p>
                 <p className="text-gray-600">{transaction.billType}</p>
               </li>
-            ))}
+            ))} */}
+            <li>
+              {lastPayment?.code}
+            </li>
+            <li>
+              {lastPayment?.time}
+            </li>
           </ul>
         ) : (
           <p className="text-gray-600">No recent transactions found.</p>
