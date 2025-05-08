@@ -67,11 +67,11 @@ const BillDetailsPage = () => {
     <div className="max-w-4xl mx-auto p-6">
       <div className="bg-white shadow-lg rounded-lg overflow-hidden flex flex-col md:flex-row md:py-20">
         {/* Left Section: Image */}
-        <div className="md:w-1/2 flex justify-center items-center bg-gray-100 p-6">
+        <div className="md:w-1/2 flex justify-center items-center  rounded-lg p-2">
           <img
-            src={billDetails?.icon}
+            src={billDetails?.organization_image}
             alt={billDetails?.bill_type}
-            className="w-32 h-32 object-contain"
+            className="rounded-lg w-max"
           />
         </div>
 
