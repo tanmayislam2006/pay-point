@@ -10,8 +10,9 @@ import MarchentBanner from "../../assets/marchent.png";
 import "aos/dist/aos.css";
 import Aos from "aos";
 import { PayContext } from "../../Context/PayContext";
+import Counter from "../../Components/Counter/Counter";
 const Home = () => {
-  const { user, logoutUser, balance, } = use(PayContext);
+  const { user, logoutUser, balance } = use(PayContext);
   useEffect(() => {
     Aos.init({
       duration: 1000,
@@ -130,12 +131,12 @@ const Home = () => {
                   <div className="w-10 rounded-full">
                     <img
                       alt="USER PHOTO"
-                      src={user?.photoURL || "https://t4.ftcdn.net/jpg/02/29/75/83/360_F_229758328_7x8jwCwjtBMmC6rgFzLFhZoEpLobB6L8.jpg"}
-                      
+                      src={
+                        user?.photoURL ||
+                        "https://t4.ftcdn.net/jpg/02/29/75/83/360_F_229758328_7x8jwCwjtBMmC6rgFzLFhZoEpLobB6L8.jpg"
+                      }
                     />
-                    
                   </div>
-                  
                 </div>
                 <ul
                   tabIndex={0}
@@ -189,6 +190,9 @@ const Home = () => {
               Join Now
             </button>
           </div>
+        </section>
+        <section data-aos="fade-up" className="my-10">
+          <Counter />
         </section>
       </main>
     </div>

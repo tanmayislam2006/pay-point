@@ -20,11 +20,17 @@ const BillDetailsPage = () => {
   });
   let time = now.toLocaleTimeString();
   const payCode = Math.floor(100000 + Math.random() * 900000);
-  const { balance, setBalance, total, setTotal,paymentMethod, setPaymentMethod } = use(PayContext);
+  const {
+    balance,
+    setBalance,
+    total,
+    setTotal,
+    paymentMethod,
+    setPaymentMethod,
+  } = use(PayContext);
   const allBill = useLoaderData();
   const { id } = useParams();
   const [billDetails, setBillDetails] = useState(null);
-
 
   useEffect(() => {
     const getBill = allBill.find((bill) => bill.id == id);
@@ -70,11 +76,16 @@ const BillDetailsPage = () => {
     <div className="max-w-4xl mx-auto p-6">
       <div className="bg-white shadow-lg rounded-lg overflow-hidden flex flex-col md:flex-row md:py-20">
         {/*  Image */}
-        <div className="md:w-1/2 flex justify-center items-center rounded-lg p-2">
+        <div className="relative md:w-1/2 flex justify-center items-center rounded-lg p-2">
           <img
             src={billDetails?.organization_image}
             alt={billDetails?.bill_type}
             className="rounded-lg w-max"
+          />
+          <img
+            src={billDetails.icon}
+            alt={billDetails.bill_type}
+            className="w-16 h-16  absolute right-2 bottom-5"
           />
         </div>
 
