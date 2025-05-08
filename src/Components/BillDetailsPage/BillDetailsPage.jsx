@@ -11,63 +11,66 @@ import {
 } from "../Utilities/Utilities";
 
 const BillDetailsPage = () => {
-  const navigate =useNavigate('')
-  let now = new Date()
+  const navigate = useNavigate("");
+  let now = new Date();
   let date = now.toLocaleDateString("en-GB", {
     day: "2-digit",
     month: "long",
     year: "numeric",
-  })
-  let time = now.toLocaleTimeString()
-  const payCode = Math.floor(100000 + Math.random() * 900000)
-  const { balance, setBalance,total,setTotal} = use(PayContext)
-  const allBill = useLoaderData()
-  const { id } = useParams()
-  const [billDetails, setBillDetails] = useState(null)
+  });
+  let time = now.toLocaleTimeString();
+  const payCode = Math.floor(100000 + Math.random() * 900000);
+  const { balance, setBalance, total, setTotal,paymentMethod, setPaymentMethod } = use(PayContext);
+  const allBill = useLoaderData();
+  const { id } = useParams();
+  const [billDetails, setBillDetails] = useState(null);
+
+
   useEffect(() => {
-    const getBill = allBill.find((bill) => bill.id == id)
+    const getBill = allBill.find((bill) => bill.id == id);
     if (getBill) {
-      setBillDetails(getBill)
+      setBillDetails(getBill);
     }
   }, [id, allBill]);
 
   if (!billDetails) {
-    return <NoBill></NoBill>
+    return <NoBill></NoBill>;
   }
 
   const handlePayNow = () => {
-    const getBillFormLocal = getPaid("billpay")
+    const getBillFormLocal = getPaid("billpay");
     const isPaid = getBillFormLocal.find(
       (localid) => localid == billDetails.id
     );
     if (isPaid) {
-      return toast.warn("Already Bill Paid")
+      return toast.warn("Already Bill Paid");
     } else {
       if (balance < billDetails?.amount) {
-        return toast.error("Insufuciant Balance")
+        return toast.error("Insufficient Balance");
       }
-      const remaining = balance - billDetails?.amount
-      const lastTotal =total+billDetails?.amount
+      const remaining = balance - billDetails?.amount;
+      const lastTotal = total + billDetails?.amount;
       setTotal(lastTotal);
       setBalance(remaining);
-      toast.success("Bill Payment Successfully")
-      addedBillInLocal(billDetails?.id)
-      const transiction = {
+      toast.success(`Bill Payment Successfully with ${paymentMethod}`);
+      addedBillInLocal(billDetails?.id);
+      const transaction = {
         id: billDetails?.id,
         date,
         time,
         payCode,
+        paymentMethod,
       };
-      addedPaidBillList(transiction);
-      navigate('/mybill')
-
+      addedPaidBillList(transaction);
+      navigate("/mybill");
     }
   };
+
   return (
     <div className="max-w-4xl mx-auto p-6">
       <div className="bg-white shadow-lg rounded-lg overflow-hidden flex flex-col md:flex-row md:py-20">
-        {/* Left Section: Image */}
-        <div className="md:w-1/2 flex justify-center items-center  rounded-lg p-2">
+        {/*  Image */}
+        <div className="md:w-1/2 flex justify-center items-center rounded-lg p-2">
           <img
             src={billDetails?.organization_image}
             alt={billDetails?.bill_type}
@@ -75,7 +78,7 @@ const BillDetailsPage = () => {
           />
         </div>
 
-        {/* Right Section: Details */}
+        {/* Right Section */}
         <div className="md:w-1/2 p-6">
           <h2 className="text-2xl font-bold text-gray-800 mb-4">
             {billDetails?.organization}
@@ -99,9 +102,31 @@ const BillDetailsPage = () => {
               })}
             </span>
           </p>
+
+          {/* Payment Method*/}
+          <div className="mb-4">
+            <label
+              htmlFor="paymentMethod"
+              className="block text-gray-700 font-medium mb-2"
+            >
+              Select A Bank Card:
+            </label>
+            <select
+              id="paymentMethod"
+              onChange={(e) => setPaymentMethod(e.target.value)}
+              value={paymentMethod}
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none"
+              required
+            >
+              <option value="City Bank">City Bank</option>
+              <option value="BRAC Bank">BRAC Bank</option>
+              <option value="Eastern Bank">Eastern Bank</option>
+            </select>
+          </div>
+
           <button
             onClick={handlePayNow}
-            className="bg-primary cursor-pointer text-white px-6 py-2 rounded-lg "
+            className="bg-primary cursor-pointer text-white px-6 py-2 rounded-lg"
           >
             Pay Bill
           </button>

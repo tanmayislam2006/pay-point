@@ -3,6 +3,7 @@ import { useLoaderData } from "react-router";
 import { getPaid, getPaidBill } from "../../Components/Utilities/Utilities";
 import Aos from "aos";
 import NoBill from "../../Components/NoBiill/NoBill";
+import { PayContext } from "../../Context/PayContext";
 
 const Transiction = () => {
   const allBill = useLoaderData();
@@ -54,12 +55,17 @@ const Transiction = () => {
                 <p className="text-gray-800 font-bold mb-2">
                   Amount: ৳{bill.amount.toLocaleString()}
                 </p>
-                <p className="text-gray-600 mb-4">
-                  Paid On:{" "}
-                  <span className="font-semibold text-gray-800">
-                    {transaction?.date} at {transaction?.time}
-                  </span>
-                </p>
+                <div className="">
+                  <p className="text-gray-600 mb-4">
+                    Paid On:{" "}
+                    <span className="font-semibold text-gray-800">
+                      {transaction?.date} at {transaction?.time}
+                    </span>
+                  </p>
+                  <p className="font-semibold text-gray-800">
+                    Pay With {transaction.paymentMethod} Bank Card
+                  </p>
+                </div>
 
                 <span className="bg-green-100 text-green-800 text-sm font-medium px-4 py-2 rounded-full self-start">
                   Paid
@@ -69,7 +75,7 @@ const Transiction = () => {
           })}
         </div>
       ) : (
-        <NoBill/>
+        <NoBill />
       )}
     </div>
   );
