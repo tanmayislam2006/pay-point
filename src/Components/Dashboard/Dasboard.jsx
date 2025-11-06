@@ -58,7 +58,7 @@ const Dashboard = () => {
         backgroundColor: "#FF2D55",
       },
     ],
-  };
+  }; 
 
   const chartOptions = {
     responsive: true,

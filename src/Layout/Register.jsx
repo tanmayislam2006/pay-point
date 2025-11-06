@@ -89,7 +89,7 @@ const Register = () => {
           <div className="mb-4">
             <label
               htmlFor="fullName"
-              className="block text-gray-700 font-medium mb-2"
+              className="block text-gray-700 dark:text-gray-200 font-medium mb-2"
             >
               Full Name <span className="text-red-700">*</span>
             </label>
@@ -98,7 +98,7 @@ const Register = () => {
               id="fullName"
               name="fullName"
               placeholder="Enter your full name"
-              className="w-full px-4 py-2 border border-gray-400 rounded-lg focus:outline-none"
+              className="w-full px-4 py-2 border border-gray-400 rounded-lg focus:outline-none text-gray-900 dark:text-white bg-white dark:bg-gray-800"
               required
             />
           </div>
@@ -107,7 +107,7 @@ const Register = () => {
           <div className="mb-4">
             <label
               htmlFor="email"
-              className="block text-gray-700 font-medium mb-2"
+              className="block text-gray-700 dark:text-gray-200 font-medium mb-2"
             >
               Email <span className="text-red-700">*</span>
             </label>
@@ -116,7 +116,7 @@ const Register = () => {
               id="email"
               name="email"
               placeholder="Enter your email"
-              className="w-full px-4 py-2 border border-gray-400 rounded-lg focus:outline-none"
+              className="w-full px-4 py-2 border border-gray-400 rounded-lg focus:outline-none text-gray-900 dark:text-white bg-white dark:bg-gray-800"
               required
             />
           </div>
@@ -125,7 +125,7 @@ const Register = () => {
           <div className="mb-4">
             <label
               htmlFor="photoURL"
-              className="block text-gray-700 font-medium mb-2"
+              className="block text-gray-700 dark:text-gray-200 font-medium mb-2"
             >
               Photo URL
             </label>
@@ -134,7 +134,7 @@ const Register = () => {
               id="photoURL"
               name="photoURL"
               placeholder="Enter your photo URL (optional)"
-              className="w-full px-4 py-2 border border-gray-400 rounded-lg focus:outline-none"
+              className="w-full px-4 py-2 border border-gray-400 rounded-lg focus:outline-none text-gray-900 dark:text-white bg-white dark:bg-gray-800"
             />
           </div>
 
@@ -142,7 +142,7 @@ const Register = () => {
           <div className="mb-4 relative ">
             <label
               htmlFor="password"
-              className="block text-gray-700 font-medium mb-2"
+              className="block text-gray-700 dark:text-gray-200 font-medium mb-2"
             >
               Password <span className="text-red-700">*</span>
             </label>
@@ -151,7 +151,7 @@ const Register = () => {
               id="password"
               name="password"
               placeholder="Enter your password"
-              className="w-full px-4 py-2 border border-gray-400 rounded-lg focus:outline-none"
+              className="w-full px-4 py-2 border border-gray-400 rounded-lg focus:outline-none text-gray-900 dark:text-white bg-white dark:bg-gray-800"
               onChange={handlePasswordChange}
               required
             />
@@ -166,9 +166,9 @@ const Register = () => {
 
           {/* Error Message */}
           {passwordError && (
-              <p className="text-red-600 text-sm mt-1">{passwordError}</p>
+              <p className="text-red-600 dark:text-red-400 text-sm mt-1">{passwordError}</p>
             )}
-          {error && <p className="text-red-600 text-sm mb-4">{error}</p>}
+          {error && <p className="text-red-600 dark:text-red-400 text-sm mb-4">{error}</p>}
 
           {/* Register Button */}
           <button
